@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For Christine ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at top, #2c3e50, #34495e);
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        h1 {
+            margin-top: 15%;
+            font-size: 3em;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+
+        #message {
+            font-size: 1.5em;
+            line-height: 1.8;
+            width: 80%;
+            margin: 30px auto;
+            max-width: 600px;
+        }
+
+        .heart {
+            position: absolute;
+            color: #e74c3c;
+            animation: float 5s linear infinite;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(100vh);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-10vh);
+                opacity: 0;
+            }
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #c0392b;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+<h1>For You, Christine ❤️</h1>
+<div id="message"></div>
+<button onclick="reveal()">Click to See More ❤️</button>
+
+<script>
+    const text = 
+    "Christine…\n\n" +
+    "There’s no easy way to put into words how much you mean to me. Every moment I get to spend with you feels like a blessing. You have this incredible way of making the world around you feel brighter, softer, and more alive. Your beauty is beyond what words can describe, not just in the way you look, but in the way you make everyone around you feel. You radiate warmth, kindness, and love.\n\n" +
+    "It’s not just your smile or the way you laugh—it’s your heart, your caring nature, and your ability to love so fully. You have a gift, Christine. You see the best in people, and you care in ways that make them feel truly seen. I admire how thoughtful you are, how you always seem to know when someone needs a little extra care, a little extra love. You make the world a better place just by being in it.\n\n" +
+    "You are not only my partner but my best friend, my safe space, my source of joy. I am so grateful for you, for everything you do and everything you are. No matter what, I’ll always be thankful that I get to call you mine.\n\n" +
+    "I love you deeply, and I always will.";
+
+    let i = 0;
+    const speed = 40;
+
+    function typeWriter() {
+        if (i < text.length) {
+            document.getElementById("message").innerHTML += text.charAt(i) === "\n" ? "<br><br>" : text.charAt(i);
+            i++;
+            setTimeout(typeWriter, speed);
+        }
+    }
+
+    typeWriter();
+
+    function reveal() {
+        alert("I love you, Christine ❤️");
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 25 + 10 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }
+
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
